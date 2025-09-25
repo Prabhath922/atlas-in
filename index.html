@@ -5,374 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Global Perspectives News</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        
-        body {
-            background-color: #f5f7fa;
-            color: #333;
-            line-height: 1.6;
-        }
-        
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-        
-        header {
-            background: linear-gradient(135deg, #1a2a6c, #2a4b8d);
-            color: white;
-            padding: 1.5rem 0;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-        }
-        
-        .header-content {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        
-        .logo {
-            font-size: 1.8rem;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-        }
-        
-        .logo i {
-            margin-right: 10px;
-            color: #4fc3f7;
-        }
-        
-        .user-info {
-            display: flex;
-            align-items: center;
-            background: rgba(255, 255, 255, 0.15);
-            padding: 8px 15px;
-            border-radius: 20px;
-        }
-        
-        .user-flag {
-            margin-right: 8px;
-            font-size: 1.2rem;
-        }
-        
-        .continent-nav {
-            background: white;
-            padding: 1rem 0;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-        
-        .continents {
-            display: flex;
-            justify-content: space-between;
-            list-style: none;
-        }
-        
-        .continent {
-            text-align: center;
-            padding: 10px 15px;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            font-weight: 600;
-            color: #555;
-            flex: 1;
-            margin: 0 5px;
-        }
-        
-        .continent:hover {
-            background-color: #f0f5ff;
-            color: #2a4b8d;
-        }
-        
-        .continent.active {
-            background-color: #2a4b8d;
-            color: white;
-        }
-        
-        .continent i {
-            display: block;
-            font-size: 1.5rem;
-            margin-bottom: 5px;
-        }
-        
-        .main-content {
-            display: flex;
-            margin: 2rem 0;
-            gap: 2rem;
-        }
-        
-        .news-section {
-            flex: 2;
-        }
-        
-        .current-news {
-            background: white;
-            border-radius: 12px;
-            padding: 1.5rem;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-            margin-bottom: 2rem;
-        }
-        
-        .news-image {
-            width: 100%;
-            height: 300px;
-            background-color: #e0e0e0;
-            border-radius: 8px;
-            margin-bottom: 1rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #888;
-            font-size: 1.2rem;
-        }
-        
-        .news-title {
-            font-size: 1.8rem;
-            margin-bottom: 1rem;
-            color: #1a2a6c;
-        }
-        
-        .news-meta {
-            display: flex;
-            justify-content: space-between;
-            color: #666;
-            margin-bottom: 1rem;
-            font-size: 0.9rem;
-        }
-        
-        .news-content {
-            line-height: 1.8;
-            margin-bottom: 1.5rem;
-        }
-        
-        .news-actions {
-            display: flex;
-            gap: 10px;
-        }
-        
-        .btn {
-            padding: 8px 15px;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-            font-weight: 600;
-            transition: all 0.3s ease;
-        }
-        
-        .btn-primary {
-            background-color: #2a4b8d;
-            color: white;
-        }
-        
-        .btn-primary:hover {
-            background-color: #1a2a6c;
-        }
-        
-        .btn-outline {
-            background-color: transparent;
-            border: 1px solid #2a4b8d;
-            color: #2a4b8d;
-        }
-        
-        .btn-outline:hover {
-            background-color: #f0f5ff;
-        }
-        
-        .comments-section {
-            background: white;
-            border-radius: 12px;
-            padding: 1.5rem;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-        }
-        
-        .section-title {
-            font-size: 1.4rem;
-            margin-bottom: 1.5rem;
-            color: #1a2a6c;
-            padding-bottom: 0.5rem;
-            border-bottom: 2px solid #f0f5ff;
-        }
-        
-        .comment-form {
-            background: #f9fafc;
-            padding: 1rem;
-            border-radius: 8px;
-            margin-bottom: 1.5rem;
-        }
-        
-        .comment-header {
-            display: flex;
-            align-items: center;
-            margin-bottom: 1rem;
-        }
-        
-        .user-country {
-            background: #2a4b8d;
-            color: white;
-            padding: 4px 10px;
-            border-radius: 20px;
-            font-size: 0.9rem;
-            display: flex;
-            align-items: center;
-        }
-        
-        .user-country i {
-            margin-right: 5px;
-        }
-        
-        .comment-input {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            resize: vertical;
-            min-height: 100px;
-            margin-bottom: 10px;
-            font-family: inherit;
-        }
-        
-        .comments-list {
-            max-height: 500px;
-            overflow-y: auto;
-        }
-        
-        .comment {
-            padding: 1rem;
-            border-bottom: 1px solid #f0f0f0;
-        }
-        
-        .comment:last-child {
-            border-bottom: none;
-        }
-        
-        .comment-header {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 0.5rem;
-        }
-        
-        .comment-user {
-            display: flex;
-            align-items: center;
-        }
-        
-        .comment-flag {
-            margin-right: 8px;
-            font-size: 1rem;
-        }
-        
-        .comment-country {
-            font-weight: 600;
-            color: #2a4b8d;
-        }
-        
-        .comment-time {
-            color: #888;
-            font-size: 0.8rem;
-        }
-        
-        .comment-text {
-            color: #444;
-        }
-        
-        .sidebar {
-            flex: 1;
-        }
-        
-        .older-news {
-            background: white;
-            border-radius: 12px;
-            padding: 1.5rem;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-            margin-bottom: 2rem;
-        }
-        
-        .news-item {
-            padding: 1rem 0;
-            border-bottom: 1px solid #f0f0f0;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-        
-        .news-item:hover {
-            background-color: #f9fafc;
-            padding-left: 10px;
-        }
-        
-        .news-item:last-child {
-            border-bottom: none;
-        }
-        
-        .news-item-title {
-            font-weight: 600;
-            margin-bottom: 5px;
-            color: #333;
-        }
-        
-        .news-item-meta {
-            display: flex;
-            justify-content: space-between;
-            color: #666;
-            font-size: 0.8rem;
-        }
-        
-        .stats {
-            background: white;
-            border-radius: 12px;
-            padding: 1.5rem;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-        }
-        
-        .stat-item {
-            display: flex;
-            justify-content: space-between;
-            padding: 10px 0;
-            border-bottom: 1px solid #f0f0f0;
-        }
-        
-        .stat-item:last-child {
-            border-bottom: none;
-        }
-        
-        .stat-value {
-            font-weight: 600;
-            color: #2a4b8d;
-        }
-        
-        footer {
-            background: #1a2a6c;
-            color: white;
-            text-align: center;
-            padding: 1.5rem 0;
-            margin-top: 2rem;
-        }
-        
-        @media (max-width: 768px) {
-            .main-content {
-                flex-direction: column;
-            }
-            
-            .continents {
-                flex-wrap: wrap;
-            }
-            
-            .continent {
-                flex: 1 0 30%;
-                margin-bottom: 10px;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <header>
@@ -390,193 +23,167 @@
         </div>
     </header>
     
-    <nav class="continent-nav">
-        <div class="container">
-            <ul class="continents">
-                <li class="continent active" data-continent="world">
-                    <i class="fas fa-globe"></i>
-                    World
-                </li>
-                <li class="continent" data-continent="asia">
-                    <i class="fas fa-globe-asia"></i>
-                    Asia
-                </li>
-                <li class="continent" data-continent="africa">
-                    <i class="fas fa-globe-africa"></i>
-                    Africa
-                </li>
-                <li class="continent" data-continent="europe">
-                    <i class="fas fa-globe-europe"></i>
-                    Europe
-                </li>
-                <li class="continent" data-continent="north-america">
-                    <i class="fas fa-globe-americas"></i>
-                    N. America
-                </li>
-                <li class="continent" data-continent="south-america">
-                    <i class="fas fa-globe-americas"></i>
-                    S. America
-                </li>
-                <li class="continent" data-continent="oceania">
-                    <i class="fas fa-globe-oceania"></i>
-                    Oceania
-                </li>
-            </ul>
-        </div>
-    </nav>
-    
     <div class="container">
-        <div class="main-content">
-            <div class="news-section">
-                <div class="current-news">
-                    <div class="news-image">
-                        <i class="fas fa-image"></i> News Image
-                    </div>
-                    <h1 class="news-title">Global Leaders Gather for Climate Summit Amid Record Temperatures</h1>
-                    <div class="news-meta">
-                        <span><i class="far fa-clock"></i> 2 hours ago</span>
-                        <span><i class="far fa-eye"></i> 15,432 views</span>
-                    </div>
-                    <div class="news-content">
-                        <p>World leaders from over 100 countries are meeting in Geneva for an emergency climate summit as global temperatures continue to break records. The summit aims to establish more aggressive carbon reduction targets and funding for developing nations affected by climate change.</p>
-                        <p>Scientists warn that without immediate action, the planet could face irreversible damage to ecosystems and increased frequency of extreme weather events. Protesters have gathered outside the summit venue demanding faster action.</p>
-                    </div>
-                    <div class="news-actions">
-                        <button class="btn btn-primary"><i class="far fa-thumbs-up"></i> Like</button>
-                        <button class="btn btn-outline"><i class="far fa-bookmark"></i> Save</button>
-                    </div>
+        <div class="world-map">
+            <!-- Continent boxes surrounding the central news -->
+            <div class="continent-box north-america">
+                <div class="continent-title">
+                    <i class="fas fa-globe-americas"></i> North America
                 </div>
-                
-                <div class="comments-section">
-                    <h2 class="section-title">Global Perspectives</h2>
-                    
-                    <div class="comment-form">
-                        <div class="comment-header">
-                            <div class="user-country">
-                                <i class="fas fa-flag-usa"></i> Commenting from United States
-                            </div>
-                        </div>
-                        <textarea class="comment-input" placeholder="Share your perspective from your country..."></textarea>
-                        <button class="btn btn-primary">Post Comment</button>
-                    </div>
-                    
-                    <div class="comments-list">
-                        <div class="comment">
-                            <div class="comment-header">
-                                <div class="comment-user">
-                                    <span class="comment-flag">🇩🇪</span>
-                                    <span class="comment-country">Germany</span>
-                                </div>
-                                <span class="comment-time">1 hour ago</span>
-                            </div>
-                            <p class="comment-text">We've been investing heavily in renewable energy for decades. It's time for other industrialized nations to step up their commitments.</p>
-                        </div>
-                        
-                        <div class="comment">
-                            <div class="comment-header">
-                                <div class="comment-user">
-                                    <span class="comment-flag">🇮🇳</span>
-                                    <span class="comment-country">India</span>
-                                </div>
-                                <span class="comment-time">45 minutes ago</span>
-                            </div>
-                            <p class="comment-text">Developing nations need financial support to transition to green energy. The countries that industrialized first should bear more responsibility.</p>
-                        </div>
-                        
-                        <div class="comment">
-                            <div class="comment-header">
-                                <div class="comment-user">
-                                    <span class="comment-flag">🇧🇷</span>
-                                    <span class="comment-country">Brazil</span>
-                                </div>
-                                <span class="comment-time">30 minutes ago</span>
-                            </div>
-                            <p class="comment-text">Protecting the Amazon is crucial, but we need economic alternatives that don't rely on deforestation. The global community must help.</p>
-                        </div>
-                        
-                        <div class="comment">
-                            <div class="comment-header">
-                                <div class="comment-user">
-                                    <span class="comment-flag">🇨🇦</span>
-                                    <span class="comment-country">Canada</span>
-                                </div>
-                                <span class="comment-time">15 minutes ago</span>
-                            </div>
-                            <p class="comment-text">Our northern communities are already experiencing dramatic changes. We need actionable plans, not just more discussions.</p>
-                        </div>
-                    </div>
+                <div class="live-comments">
+                    <div class="live-comment">🇺🇸: "We need stronger climate policies now!"</div>
+                    <div class="live-comment">🇨🇦: "Our northern communities are suffering from melting ice."</div>
+                    <div class="live-comment">🇲🇽: "Renewable energy investments are growing rapidly."</div>
                 </div>
             </div>
             
-            <div class="sidebar">
-                <div class="older-news">
-                    <h2 class="section-title">Older News</h2>
-                    
-                    <div class="news-item">
-                        <div class="news-item-title">Breakthrough in Renewable Energy Storage Technology</div>
-                        <div class="news-item-meta">
-                            <span>5 hours ago</span>
-                            <span>124 comments</span>
-                        </div>
-                    </div>
-                    
-                    <div class="news-item">
-                        <div class="news-item-title">International Space Station Marks 25 Years of Operation</div>
-                        <div class="news-item-meta">
-                            <span>Yesterday</span>
-                            <span>89 comments</span>
-                        </div>
-                    </div>
-                    
-                    <div class="news-item">
-                        <div class="news-item-title">Global Economic Forum Addresses Inflation Concerns</div>
-                        <div class="news-item-meta">
-                            <span>2 days ago</span>
-                            <span>203 comments</span>
-                        </div>
-                    </div>
-                    
-                    <div class="news-item">
-                        <div class="news-item-title">New Archaeological Discovery Rewrites Human Migration History</div>
-                        <div class="news-item-meta">
-                            <span>3 days ago</span>
-                            <span>76 comments</span>
-                        </div>
+            <div class="continent-box south-america">
+                <div class="continent-title">
+                    <i class="fas fa-globe-americas"></i> South America
+                </div>
+                <div class="live-comments">
+                    <div class="live-comment">🇧🇷: "Protecting the Amazon is crucial for the planet."</div>
+                    <div class="live-comment">🇦🇷: "We're seeing more extreme weather patterns each year."</div>
+                </div>
+            </div>
+            
+            <div class="continent-box europe">
+                <div class="continent-title">
+                    <i class="fas fa-globe-europe"></i> Europe
+                </div>
+                <div class="live-comments">
+                    <div class="live-comment">🇩🇪: "Our renewable transition is showing positive results."</div>
+                    <div class="live-comment">🇫🇷: "Climate action must be a global priority."</div>
+                    <div class="live-comment">🇬🇧: "New policies are needed to meet our targets."</div>
+                </div>
+            </div>
+            
+            <div class="continent-box africa">
+                <div class="continent-title">
+                    <i class="fas fa-globe-africa"></i> Africa
+                </div>
+                <div class="live-comments">
+                    <div class="live-comment">🇳🇬: "Droughts are affecting our agricultural output."</div>
+                    <div class="live-comment">🇿🇦: "We need support for clean energy infrastructure."</div>
+                </div>
+            </div>
+            
+            <div class="continent-box asia">
+                <div class="continent-title">
+                    <i class="fas fa-globe-asia"></i> Asia
+                </div>
+                <div class="live-comments">
+                    <div class="live-comment">🇨🇳: "We're investing heavily in solar and wind power."</div>
+                    <div class="live-comment">🇮🇳: "Developing nations need financial support for green transition."</div>
+                    <div class="live-comment">🇯🇵: "Technology innovation is key to solving climate challenges."</div>
+                </div>
+            </div>
+            
+            <div class="continent-box oceania">
+                <div class="continent-title">
+                    <i class="fas fa-globe-oceania"></i> Oceania
+                </div>
+                <div class="live-comments">
+                    <div class="live-comment">🇦🇺: "Coral bleaching is devastating the Great Barrier Reef."</div>
+                    <div class="live-comment">🇳🇿: "Rising sea levels threaten our coastal communities."</div>
+                </div>
+            </div>
+            
+            <div class="continent-box antarctica">
+                <div class="continent-title">
+                    <i class="fas fa-icicles"></i> Antarctica
+                </div>
+                <div class="live-comments">
+                    <div class="live-comment">Research stations report accelerated ice melt this season.</div>
+                    <div class="live-comment">New studies show concerning temperature trends.</div>
+                </div>
+            </div>
+            
+            <!-- Central News Block -->
+            <div class="center-news">
+                <div class="news-image">
+                    <i class="fas fa-newspaper"></i> Climate Summit Coverage
+                </div>
+                <h1 class="news-title">Global Leaders Gather for Emergency Climate Summit Amid Record Temperatures</h1>
+                <div class="news-meta">
+                    <span><i class="far fa-clock"></i> 2 hours ago</span>
+                    <span><i class="far fa-eye"></i> 15,432 views</span>
+                    <span><i class="far fa-comment"></i> 247 comments</span>
+                </div>
+                <div class="news-content">
+                    <p>World leaders from over 100 countries are convening in Geneva for an emergency climate summit as global temperatures continue to break historical records. The urgent meeting aims to establish more aggressive carbon reduction targets and secure funding for developing nations most affected by climate change.</p>
+                    <p>Scientists presenting at the summit have issued stark warnings that without immediate and decisive action, the planet could face irreversible damage to critical ecosystems and a dramatic increase in extreme weather events. Protesters have gathered outside the summit venue, demanding faster and more substantial commitments from participating nations.</p>
+                    <p>The conference comes as new data shows that the past decade has been the warmest on record, with rising sea levels and melting polar ice caps accelerating at alarming rates.</p>
+                </div>
+                <div class="news-actions">
+                    <button class="btn btn-primary"><i class="far fa-thumbs-up"></i> Support This Story</button>
+                    <button class="btn btn-outline"><i class="far fa-bookmark"></i> Save for Later</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="comment-section">
+            <h2 class="section-title">
+                <i class="fas fa-comments"></i> Add Your Perspective
+            </h2>
+            
+            <div class="comment-form">
+                <div class="comment-header">
+                    <div class="user-country">
+                        <i class="fas fa-flag-usa"></i> Commenting from United States
                     </div>
                 </div>
+                <textarea class="comment-input" placeholder="Share your perspective from your country..."></textarea>
+                <button class="btn btn-primary">Post Comment</button>
+            </div>
+            
+            <h2 class="section-title" style="margin-top: 2rem;">
+                <i class="fas fa-globe-americas"></i> Global Comments
+            </h2>
+            
+            <div class="comments-list">
+                <div class="comment" style="border-left-color: #FFD166;">
+                    <div class="comment-header">
+                        <div class="comment-user">
+                            <span class="comment-flag">🇩🇪</span>
+                            <span class="comment-country">Germany</span>
+                        </div>
+                        <span class="comment-time">1 hour ago</span>
+                    </div>
+                    <p class="comment-text">We've been investing heavily in renewable energy for decades. It's time for other industrialized nations to step up their commitments and follow through on promises.</p>
+                </div>
                 
-                <div class="stats">
-                    <h2 class="section-title">Global Participation</h2>
-                    
-                    <div class="stat-item">
-                        <span>Asia</span>
-                        <span class="stat-value">42%</span>
+                <div class="comment" style="border-left-color: #118AB2;">
+                    <div class="comment-header">
+                        <div class="comment-user">
+                            <span class="comment-flag">🇮🇳</span>
+                            <span class="comment-country">India</span>
+                        </div>
+                        <span class="comment-time">45 minutes ago</span>
                     </div>
-                    
-                    <div class="stat-item">
-                        <span>Europe</span>
-                        <span class="stat-value">28%</span>
+                    <p class="comment-text">Developing nations need substantial financial support to transition to green energy. The countries that industrialized first should bear more responsibility for the current crisis.</p>
+                </div>
+                
+                <div class="comment" style="border-left-color: #4ECDC4;">
+                    <div class="comment-header">
+                        <div class="comment-user">
+                            <span class="comment-flag">🇧🇷</span>
+                            <span class="comment-country">Brazil</span>
+                        </div>
+                        <span class="comment-time">30 minutes ago</span>
                     </div>
-                    
-                    <div class="stat-item">
-                        <span>North America</span>
-                        <span class="stat-value">15%</span>
+                    <p class="comment-text">Protecting the Amazon is crucial for global climate stability, but we need economic alternatives that don't rely on deforestation. The global community must help create these alternatives.</p>
+                </div>
+                
+                <div class="comment" style="border-left-color: #FF6B6B;">
+                    <div class="comment-header">
+                        <div class="comment-user">
+                            <span class="comment-flag">🇨🇦</span>
+                            <span class="comment-country">Canada</span>
+                        </div>
+                        <span class="comment-time">15 minutes ago</span>
                     </div>
-                    
-                    <div class="stat-item">
-                        <span>Africa</span>
-                        <span class="stat-value">8%</span>
-                    </div>
-                    
-                    <div class="stat-item">
-                        <span>South America</span>
-                        <span class="stat-value">5%</span>
-                    </div>
-                    
-                    <div class="stat-item">
-                        <span>Oceania</span>
-                        <span class="stat-value">2%</span>
-                    </div>
+                    <p class="comment-text">Our northern communities are already experiencing dramatic changes to their way of life. We need actionable plans with clear timelines, not just more discussions and empty promises.</p>
                 </div>
             </div>
         </div>
@@ -585,18 +192,15 @@
     <footer>
         <div class="container">
             <p>Global Perspectives News Platform &copy; 2023 | Connecting the world through diverse viewpoints</p>
+            <p style="margin-top: 10px; font-size: 0.9rem;">Experience the news from every corner of the globe</p>
         </div>
     </footer>
 
     <script>
-        // Continent navigation
-        document.querySelectorAll('.continent').forEach(item => {
-            item.addEventListener('click', function() {
-                document.querySelector('.continent.active').classList.remove('active');
-                this.classList.add('active');
-                
-                // In a real app, this would filter comments by continent
-                console.log(`Switched to ${this.dataset.continent} view`);
+        // Continent box interaction
+        document.querySelectorAll('.continent-box').forEach(box => {
+            box.addEventListener('click', function() {
+                this.classList.toggle('active');
             });
         });
         
@@ -607,21 +211,71 @@
             
             if (commentText) {
                 // In a real app, this would send the comment to a server
-                alert(`Comment from United States: "${commentText}"`);
+                const commentsList = document.querySelector('.comments-list');
+                const newComment = document.createElement('div');
+                newComment.className = 'comment';
+                newComment.style.borderLeftColor = '#4fc3f7';
+                newComment.innerHTML = `
+                    <div class="comment-header">
+                        <div class="comment-user">
+                            <span class="comment-flag">🇺🇸</span>
+                            <span class="comment-country">United States</span>
+                        </div>
+                        <span class="comment-time">Just now</span>
+                    </div>
+                    <p class="comment-text">${commentText}</p>
+                `;
+                commentsList.prepend(newComment);
+                
                 commentInput.value = '';
+                
+                // Show confirmation
+                const btn = this;
+                const originalText = btn.textContent;
+                btn.innerHTML = '<i class="fas fa-check"></i> Comment Posted!';
+                btn.style.background = 'linear-gradient(135deg, #06D6A0, #1a2a6c)';
+                
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.style.background = 'linear-gradient(135deg, #4fc3f7, #1a2a6c)';
+                }, 2000);
             } else {
-                alert('Please enter a comment');
+                alert('Please enter a comment before posting');
             }
         });
         
-        // Older news item clicks
-        document.querySelectorAll('.news-item').forEach(item => {
-            item.addEventListener('click', function() {
-                const title = this.querySelector('.news-item-title').textContent;
-                alert(`Loading news: ${title}`);
-                // In a real app, this would load the selected news article
+        // Simulate live comments updating
+        function updateLiveComments() {
+            const continents = document.querySelectorAll('.continent-box');
+            const comments = [
+                "New study reveals alarming data.",
+                "Public demand for action grows.",
+                "Technology offers promising solutions.",
+                "Community initiatives making a difference.",
+                "Youth activists organize global protests."
+            ];
+            
+            continents.forEach(continent => {
+                const liveComments = continent.querySelector('.live-comments');
+                if (Math.random() > 0.7) { // 30% chance to add a comment
+                    const newComment = document.createElement('div');
+                    newComment.className = 'live-comment';
+                    newComment.textContent = comments[Math.floor(Math.random() * comments.length)];
+                    liveComments.appendChild(newComment);
+                    
+                    // Remove oldest comment if too many
+                    if (liveComments.children.length > 3) {
+                        liveComments.removeChild(liveComments.children[0]);
+                    }
+                }
             });
-        });
+        }
+        
+        // Update live comments every 10 seconds
+        setInterval(updateLiveComments, 10000);
+        
+        // Add some initial live comments
+        setTimeout(updateLiveComments, 2000);
     </script>
 </body>
 </html>
